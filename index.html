@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Üzr isdəyirəm hərşeyim🤍🥺</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, #fff5f7 0%, #fde8ee 45%, #fff8f0 100%);
+      color: #4a1525;
+      min-height: 100vh;
+      padding: 24px 16px 72px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: #ffffff;
+      border: 1px solid #f7cdd9;
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(190, 49, 92, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe3ec;
+      color: #b81d56;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #8f143c;
+      margin-bottom: 14px;
+    }
+
+    .letter p {
+      text-align: left;
+      font-size: 15.5px;
+      color: #4a1525;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      color: #8f143c;
+      margin: 28px 0 14px;
+      text-align: center;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .note-card {
+      background: #ffffff;
+      border-left: 5px solid #e04f7e;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 22px rgba(143, 20, 60, 0.06);
+    }
+
+    .note-card h3 {
+      font-size: 16px;
+      color: #9e1744;
+      margin-bottom: 6px;
+    }
+
+    .note-card p {
+      font-size: 14.5px;
+      color: #4a1525;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .flip-card {
+      background: #ffffff;
+      border: 1.5px solid #f5c2d1;
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 8px 20px rgba(143, 20, 60, 0.06);
+      user-select: none;
+    }
+
+    .flip-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(143, 20, 60, 0.12);
+    }
+
+    .flip-card.revealed {
+      background: #fff0f5;
+      border-color: #df4d7d;
+    }
+
+    .card-front {
+      font-weight: 700;
+      color: #9e1744;
+      font-size: 15px;
+    }
+
+    .card-back {
+      display: none;
+      font-size: 14px;
+      color: #4a1525;
+    }
+
+    .flip-card.revealed .card-front {
+      display: none;
+    }
+
+    .flip-card.revealed .card-back {
+      display: block;
+    }
+
+    .apology-box {
+      background: #ffffff;
+      border: 1px solid #f7cdd9;
+      border-radius: 24px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(143, 20, 60, 0.08);
+      position: relative;
+      min-height: 220px;
+    }
+
+    .apology-box h2 {
+      font-size: 22px;
+      color: #8f143c;
+      margin-bottom: 10px;
+    }
+
+    .apology-box p {
+      font-size: 15px;
+      margin-bottom: 20px;
+      color: #5a1c30;
+    }
+
+    .btn-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-height: 64px;
+      position: relative;
+    }
+
+    .btn-yes {
+      background: #d62863;
+      color: #ffffff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(214, 40, 99, 0.28);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-yes:hover {
+      background: #b81d52;
+      transform: scale(1.03);
+    }
+
+    .btn-no {
+      background: #ffe4ec;
+      color: #8f143c;
+      border: 1.5px solid #f3b5c8;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      background: #fff3f7;
+      border: 1.5px solid #f0a8c0;
+      border-radius: 18px;
+      padding: 20px;
+      color: #6d1030;
+      font-size: 15px;
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      pointer-events: none;
+      animation: floatUp 2.4s ease-out forwards;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.9);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-260px) scale(1.35);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="badge">Sənin üçün hazırlandı 🤍</div>
+      <h1>Üzr isdəyirəm hərşeyim🤍🥺</h1>
+      <div class="letter">
+        <p>
+          Hərşeyim, səni incitdiyim və qəlbini qırdığım üçün özümü heç cür haqlı çıxarmıram. Bəzən sözlərim və ya davranışlarım sənin haqlı olduğun yerdə səni üzdü, səni narahat etdi. Sənin üzülməyin mənim içimdə ən ağır hissdir.
+        </p>
+        <p>
+          Mənim üçün sən sadəcə bir insan deyilsən; sənin səsin, mesajların, gülüşün və varlığın günümü aydınladan ən gözəl şeydir. Sən küsəndə, soyuq danışanda və ya incik olanda hər şeyin dadı qaçır.
+        </p>
+        <p>
+          Heç bir bəhanənin arxasına gizlənmədən səndən ürəkdən üzr istəyirəm. Səhvimdən dərs çıxarıram, səni daha yaxşı anlamağa və qəlbini həmişə qorumağa söz verirəm. Lütfən, bu kiçik səhifəni səmimi üzrüm kimi qəbul et.
+        </p>
+      </div>
+    </section>
+
+    <h2 class="section-title">Qəlbimdən Sənə Tökülənlər 💌</h2>
+    <div class="notes-grid">
+      <div class="note-card">
+        <h3>Sənin Dəyərini Bilirəm</h3>
+        <p>Sənin həyatımda olman mənim üçün böyük bir şansdır. Qəlbini qırmaq istədiyim son şeydir və incindiyini bilmək məni dərindən üzür.</p>
+      </div>
+      <div class="note-card">
+        <h3>Səsin və Mesajların</h3>
+        <p>Səndən gələn bir xoş söz, bir səsli mesaj və ya sadəcə sənə yazmaq belə qəlbimə rahatlıq verir. Səninlə danışmaq hər şeydən dəyərlidir.</p>
+      </div>
+      <div class="note-card">
+        <h3>Qəlbən Həmişə Yanındayam</h3>
+        <p>Hansı saat, hansı gün olursa olsun, düşüncələrim və dualarım səninlədir. Səni qorumaq və üzündə yenidən təbəssüm yaratmaq istəyirəm.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Üzərinə Toxun və Oxu ✨</h2>
+    <div class="cards-grid">
+      <div class="flip-card" onclick="revealCard(this)">
+        <div class="card-front">1. Kartı Aç 🤍</div>
+        <div class="card-back">Səni üzdüyüm hər an üçün çox peşmanam. Sən hər zaman ən yaxşısına və ən gözəl münasibətə layiqsən.</div>
+      </div>
+      <div class="flip-card" onclick="revealCard(this)">
+        <div class="card-front">2. Kartı Aç 🥺</div>
+        <p class="card-back">Küslüklər aramızda ən yad şeydir. Səninlə barışmaq, səninlə şirin-şirin danışmaq istəyirəm.</p>
+      </div>
+      <div class="flip-card" onclick="revealCard(this)">
+        <div class="card-front">3. Kartı Aç 🌸</div>
+        <div class="card-back">Qəlbimdəki yerin dəyişməzdir. Hər şeydən əvvəl sənin qəlbini rahatlatmaq istəyirəm.</div>
+      </div>
+      <div class="flip-card" onclick="revealCard(this)">
+        <div class="card-front">4. Kartı Aç 💌</div>
+        <div class="card-back">Bəzən düz ifadə edə bilmədiyim hisslərimi sən daha yaxşı hiss edirsən. Səni itirmək və ya incitmək qorxusu mənə çox şey öyrədir.</div>
+      </div>
+      <div class="flip-card" onclick="revealCard(this)">
+        <div class="card-front">5. Kartı Aç 🌙</div>
+        <div class="card-back">Gecə yatmazdan əvvəl də, səhər oyananda da ağlıma ilk gələn sənsən. Sənin könlünü almaq üçün əlimdən gələni edərəm.</div>
+      </div>
+      <div class="flip-card" onclick="revealCard(this)">
+        <div class="card-front">6. Kartı Aç 🤍</div>
+        <div class="card-back">Məni bağışlasan, söz verirəm ki, qəlbini daha diqqətlə qoruyacağam və səni daha çox sevindirməyə çalışacağam.</div>
+      </div>
+    </div>
+
+    <section class="apology-box" id="apologyBox">
+      <h2>Məni bağışladın, hərşeyim?</h2>
+      <p>Sənin bir "hə" deməyin mənim bütün dünyamı düzəldər 🤍</p>
+      <div class="btn-area" id="btnArea">
+        <button class="btn-yes" onclick="forgiveMe()">Hə, bağışladım 🤍</button>
+        <button class="btn-no" id="noBtn" onmouseover="moveNoButton()" ontouchstart="moveNoButton()" onclick="moveNoButton()">Yox, hələ küsmüşəm 😤</button>
+      </div>
+      <div class="result-box" id="resultBox">
+        <strong>Çox sağ ol, hərşeyim! 🤍🥺</strong><br /><br />
+        Qəlbimi yenidən isitdin. Söz verirəm ki, səni bir daha bu cür üzməmək üçün daha diqqətli, daha anlayışlı və daha səmimi olacağam. İndi gəl, barışaq və gözəl söhbətimizə davam edək ✨
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function revealCard(card) {
+      card.classList.add("revealed");
+      spawnHeart(card);
+    }
+
+    function moveNoButton() {
+      const btn = document.getElementById("noBtn");
+      const box = document.getElementById("apologyBox");
+      const maxX = Math.max(20, box.clientWidth - btn.offsetWidth - 24);
+      const maxY = Math.max(20, box.clientHeight - btn.offsetHeight - 24);
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      btn.style.position = "absolute";
+      btn.style.left = randomX + "px";
+      btn.style.top = randomY + "px";
+    }
+
+    function forgiveMe() {
+      document.getElementById("resultBox").style.display = "block";
+      document.getElementById("noBtn").style.display = "none";
+      for (let i = 0; i < 14; i++) {
+        setTimeout(() => {
+          spawnHeart(document.getElementById("apologyBox"));
+        }, i * 90);
+      }
+    }
+
+    function spawnHeart(anchor) {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      const emojis = ["🤍", "🥺", "💕", "✨"];
+      heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      const rect = anchor.getBoundingClientRect();
+      heart.style.left = (rect.left + Math.random() * Math.max(40, rect.width - 20)) + "px";
+      heart.style.top = Math.min(window.innerHeight - 30, rect.bottom - 20) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2400);
+    }
+  </script>
+</body>
+  </html>
